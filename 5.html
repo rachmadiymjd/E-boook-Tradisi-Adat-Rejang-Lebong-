@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 5: Seni Pertunjukan - Tari Kejei</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           VARIABEL & RESET (Konsisten dengan Bab 1-4, 6)
+           ========================================= */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa8c2c;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --success: #27ae60;
+            --error: #c0392b;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION
+           ========================================= */
+        header {
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .back-link:hover { gap: 0.8rem; color: var(--gold-light); }
+
+        /* =========================================
+           CONTENT STYLING
+           ========================================= */
+        .chapter-header {
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            margin-bottom: 3rem;
+        }
+        .chapter-number {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .chapter-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .chapter-intro {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .content-section { margin-bottom: 3.5rem; }
+        .content-section h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .content-section h3 {
+            font-family: var(--font-heading);
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+        }
+        .content-section p { margin-bottom: 1.2rem; color: #d0d0d0; }
+        
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 3px solid var(--gold-primary);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .highlight-box h3 {
+            font-family: var(--font-heading);
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Grid untuk fungsi tari */
+        .function-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .function-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .function-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--gold-dark));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+        .function-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .function-card:hover::before {
+            transform: scaleX(1);
+        }
+        .function-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+        .function-card h4 {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .function-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* Grid untuk alat musik */
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .music-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 1.8rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .music-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-dark));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        .music-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .music-card:hover::after {
+            transform: scaleX(1);
+        }
+        .music-card .music-name {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .music-card .music-role {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .music-card p { font-size: 0.95rem; color: var(--text-secondary); }
+
+        /* Grid untuk makna gerak */
+        .movement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .movement-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .movement-card:hover {
+            border-color: var(--gold-primary);
+            transform: scale(1.02);
+        }
+        .movement-card .movement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .movement-card h4 {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        .movement-card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Timeline untuk alur ritual sebelum tari */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold-primary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 1.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--gold-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        .timeline-item h4 {
+            font-family: var(--font-heading);
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .note-box {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+        .note-box strong { color: var(--gold-primary); }
+
+        .sacred-box {
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.08), rgba(192, 57, 43, 0.02));
+            border: 1px solid rgba(192, 57, 43, 0.3);
+            border-left: 4px solid #c0392b;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .sacred-box h3 {
+            font-family: var(--font-heading);
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .sacred-box p { color: #d0d0d0; }
+
+        /* =========================================
+           FORMATIVE QUIZ STYLING
+           ========================================= */
+        .quiz-section {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .quiz-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+        .quiz-header p { color: var(--text-secondary); }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .question-block:last-of-type { border-bottom: none; }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+        .question-number {
+            color: var(--gold-primary);
+            font-family: var(--font-heading);
+            margin-right: 0.5rem;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 0.8rem; }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .option-label:hover { border-color: var(--gold-primary); background: var(--bg-card-hover); }
+        .option-label input { margin-right: 1rem; accent-color: var(--gold-primary); transform: scale(1.2); }
+        
+        .option-label.correct {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+        }
+        .option-label.incorrect {
+            border-color: var(--error);
+            background: rgba(192, 57, 43, 0.1);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct { color: #2ecc71; border-left: 3px solid #2ecc71; background: rgba(46, 204, 113, 0.05); }
+        .feedback.incorrect { color: #e74c3c; border-left: 3px solid #e74c3c; background: rgba(231, 76, 60, 0.05); }
+
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: #000;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+        }
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); }
+
+        .score-display {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--bg-dark);
+            border-radius: 4px;
+            border: 1px solid var(--gold-primary);
+            display: none;
+        }
+        .score-display.show { display: block; animation: fadeIn 0.5s ease; }
+        .score-number { font-family: var(--font-heading); font-size: 3rem; color: var(--gold-primary); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #050505;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 4rem;
+        }
+        footer p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chapter-title { font-size: 2rem; }
+            .quiz-section { padding: 1.5rem; }
+            .music-grid, .movement-grid, .function-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+                <span style="color: var(--gold-primary); font-family: var(--font-heading); font-size: 1.1rem;">E-Book Adat Rejang</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        
+        <!-- Chapter Header -->
+        <div class="chapter-header">
+            <span class="chapter-number">Bab 5</span>
+            <h1 class="chapter-title gold-text">Seni Pertunjukan: Tari Kejei</h1>
+            <p class="chapter-intro">Menyelami kesakralan Tari Kejei—tari suci suku Rejang yang memadukan gerak, doa, musik, dan nilai filosofis dalam harmoni yang agung.</p>
+        </div>
+
+        <!-- Section 1: Sejarah dan Fungsi -->
+        <section class="content-section">
+            <h2>Sejarah dan Fungsi Tari Kejei</h2>
+            <p><strong>Tari Kejei</strong> (dalam pendataan resmi ditulis <em>Tari Kejai</em>) adalah tari sakral suku Rejang yang memiliki kedudukan sangat tinggi dalam budaya masyarakat. Istilah <em>kejei</em> sendiri juga merujuk pada <strong>hajatan terbesar</strong> masyarakat Rejang.</p>
+            
+            <div class="highlight-box">
+                <h3>Syarat Sakral</h3>
+                <p>Menurut Direktorat Warisan dan Diplomasi Budaya (2017), pelaksanaan Tari Kejei <strong>mensyaratkan pemotongan kerbau atau sapi</strong>. Ini menegaskan bahwa tarian ini bukan sekadar pertunjukan, melainkan ritual yang membutuhkan pengorbanan sebagai bentuk kesungguhan dan penghormatan.</p>
+            </div>
+
+            <h3>Fungsi dan Momentum Pentas</h3>
+            <p>Tari Kejei dipentaskan pada berbagai momentum penting dalam kehidupan masyarakat Rejang:</p>
+
+            <div class="function-grid">
+                <div class="function-card">
+                    <div class="icon">🌾</div>
+                    <h4>Musim Panen Raya</h4>
+                    <p>Ungkapan syukur atas hasil bumi yang melimpah.</p>
+                </div>
+                <div class="function-card">
+                    <div class="icon">👑</div>
+                    <h4>Penyambutan Tamu Agung</h4>
+                    <p>Dahulu untuk menyambut para Biku sebagai tokoh terhormat.</p>
+                </div>
+                <div class="function-card">
+                    <div class="icon">💍</div>
+                    <h4>Perkawinan Adat</h4>
+                    <p>Menyemarakan acara pernikahan besar keluarga.</p>
+                </div>
+                <div class="function-card">
+                    <div class="icon">🏛️</div>
+                    <h4>Perhelatan Adat Marga</h4>
+                    <p>Acara-acara besar tingkat marga dan kutei.</p>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>Catatan Sejarah:</strong> Dahulu, Tari Kejei menjadi <strong>ruang perkenalan bujang dan gadis</strong> dengan aturan adat yang ketat, misalnya <strong>larangan berpasangan bagi yang masih satu petulai</strong>. Aturan ini menjaga tatanan kekerabatan dan mencegah pernikahan sedarah.
+            </div>
+        </section>
+
+        <!-- Section 2: Gerak, Busana, dan Alat Musik -->
+        <section class="content-section">
+            <h2>Gerak, Busana, dan Alat Musik</h2>
+            <p>Penari tampil <strong>berpasangan</strong> dengan pola <strong>baris dan lingkaran</strong>. Geraknya sederhana, lembut, dan berulang—mencerminkan ketenangan dan kepatuhan pada tata cara.</p>
+
+            <h3>Busana Penari</h3>
+            <p>Penari mengenakan <strong>pakaian adat Rejang</strong> lengkap dengan <strong>kain songket</strong> dan <strong>hiasan kepala</strong> yang khas. Busana ini bukan sekadar kostum, melainkan simbol identitas dan penghormatan terhadap tradisi.</p>
+
+            <h3>Ritual Sebelum Tarian Dimulai</h3>
+            <p>Sebelum tarian dimulai, ada dua ritual penting yang wajib dilaksanakan:</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>1. Temuung Gong</h4>
+                    <p>Ritual bagi alat musik sebelum tarian dimulai. Alat musik "dimandikan" secara simbolis dan didoakan agar dapat menghasilkan bunyi yang baik dan membawa keberkahan.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>2. Jumpi Limau</h4>
+                    <p>Ritual untuk keselamatan penari. Menggunakan jeruk sebagai media penyucian dan perlindungan agar penari terhindar dari gangguan selama pertunjukan.</p>
+                </div>
+            </div>
+
+            <h3>Alat Musik Pengiring</h3>
+            <p>Pendataan resmi menyebut <strong>kulintang, seruling, dan gong dari bambu</strong> sebagai kekhasan pengiring Tari Kejei. Namun, perangkat lain dapat berbeda menurut sanggar dan daerah. Berikut fungsi masing-masing alat:</p>
+
+            <div class="music-grid">
+                <div class="music-card">
+                    <div class="music-name">Gong</div>
+                    <span class="music-role">Penanda Irama Pokok</span>
+                    <p>Memberikan kerangka ritmis utama dan menjadi penanda pergantian bagian dalam tarian.</p>
+                </div>
+                <div class="music-card">
+                    <div class="music-name">Kulintang</div>
+                    <span class="music-role">Alunan Melodi</span>
+                    <p>Membawakan melodi yang indah dan menjadi jiwa musikal dari pertunjukan.</p>
+                </div>
+                <div class="music-card">
+                    <div class="music-name">Redap</div>
+                    <span class="music-role">Gendang Pengatur Tempo</span>
+                    <p>Mengatur kecepatan dan dinamika irama, menjaga keselarasan antara musik dan gerak penari.</p>
+                </div>
+                <div class="music-card">
+                    <div class="music-name">Nyambei</div>
+                    <span class="music-role">Nyanyian Berbalas Pantun</span>
+                    <p>Nyanyian yang sarat nasihat, disampaikan secara berbalasan antara kelompok penari atau pengiring.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Makna Filosofis -->
+        <section class="content-section">
+            <h2>Makna Filosofis dan Nilai Mistik</h2>
+            <p>Setiap gerak dalam Tari Kejei memiliki makna yang dalam. Tarian ini bukan sekadar hiburan, melainkan <strong>manifestasi spiritual</strong> yang menghubungkan penari dengan Yang Maha Esa, leluhur, dan sesama.</p>
+
+            <div class="movement-grid">
+                <div class="movement-card">
+                    <div class="movement-icon">🙏</div>
+                    <h4>Gerak Sembah</h4>
+                    <p>Melambangkan <strong>penghormatan</strong> dan <strong>ucapan terima kasih</strong>—kepada Tuhan, leluhur, dan sesama yang hadir.</p>
+                </div>
+                <div class="movement-card">
+                    <div class="movement-icon">🚣</div>
+                    <h4>Gerak Mendayung</h4>
+                    <p>Dimaknai sebagai <strong>kepasrahan kepada Yang Maha Esa</strong> dan <strong>perpisahan</strong>—simbol perjalanan hidup yang fana.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Keteraturan sebagai Cerminan Diri</h3>
+                <p><strong>Keteraturan gerak</strong> dalam Tari Kejei mencerminkan <strong>tata krama dan pengendalian diri</strong>. Penari yang mampu mengikuti pola dengan disiplin menunjukkan kematangan budi dan penghormatan terhadap tradisi.</p>
+            </div>
+
+            <div class="sacred-box">
+                <h3>⚠️ Nilai Mistik dan Kesakralan</h3>
+                <p>Sebagian masyarakat meyakini bahwa <strong>pelanggaran tata cara dapat mendatangkan gangguan</strong>. Keyakinan ini merupakan bagian dari kesakralan tarian yang perlu dipahami dengan <strong>sikap hormat</strong>. Oleh karena itu, setiap pelaksanaan Tari Kejei harus disertai niat yang tulus, persiapan yang matang, dan penghormatan penuh terhadap aturan adat.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Ringkasan -->
+        <section class="content-section">
+            <h2>Ringkasan Nilai Tari Kejei</h2>
+            <div class="highlight-box">
+                <h3>Nilai Utama yang Dikandung</h3>
+                <p>Tari Kejei mengandung nilai <strong>sopan santun dan penghormatan</strong>. Melalui gerak, musik, dan ritualnya, tarian ini mengajarkan masyarakat untuk senantiasa rendah hati, menghargai leluhur, menjaga tata krama, dan hidup dalam keselarasan dengan alam serta Sang Pencipta.</p>
+            </div>
+        </section>
+
+        <!-- FORMATIVE ASSESSMENT (UJI FORMATIF) -->
+        <section class="quiz-section" id="quiz-section">
+            <div class="quiz-header">
+                <h2>Uji Formatif Bab 5</h2>
+                <p>Uji pemahaman Anda tentang Tari Kejei: sejarah, alat musik, gerak, dan makna filosofisnya</p>
+            </div>
+
+            <form id="formatif-quiz">
+                <!-- Question 1 -->
+                <div class="question-block" data-correct="b">
+                    <p class="question-text"><span class="question-number">1.</span> Apa syarat sakral yang harus dipenuhi sebelum pelaksanaan Tari Kejei?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q1" value="a"> Penari harus berpuasa selama tiga hari</label>
+                        <label class="option-label"><input type="radio" name="q1" value="b"> Pemotongan kerbau atau sapi</label>
+                        <label class="option-label"><input type="radio" name="q1" value="c"> Pembacaan mantra oleh dukun selama semalam</label>
+                        <label class="option-label"><input type="radio" name="q1" value="d"> Penari harus mengenakan pakaian putih seluruhnya</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Menurut Direktorat Warisan dan Diplomasi Budaya (2017), pelaksanaan Tari Kejei mensyaratkan pemotongan kerbau atau sapi sebagai bentuk kesungguhan dan penghormatan.</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Syarat sakral Tari Kejei adalah pemotongan kerbau atau sapi, bukan puasa, mantra, atau pakaian putih.</div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-block" data-correct="c">
+                    <p class="question-text"><span class="question-number">2.</span> Apa fungsi dari ritual "Temuung Gong" dalam Tari Kejei?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q2" value="a"> Ritual penutup setelah tarian selesai</label>
+                        <label class="option-label"><input type="radio" name="q2" value="b"> Upacara penyambutan tamu agung</label>
+                        <label class="option-label"><input type="radio" name="q2" value="c"> Ritual bagi alat musik sebelum tarian dimulai</label>
+                        <label class="option-label"><input type="radio" name="q2" value="d"> Ritual untuk keselamatan penari</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Temuung Gong adalah ritual bagi alat musik sebelum tarian dimulai. (Jumpi Limau adalah ritual untuk keselamatan penari).</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Temuung Gong adalah ritual bagi alat musik sebelum tarian dimulai. (Jumpi Limau adalah ritual untuk keselamatan penari).</div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-block" data-correct="a">
+                    <p class="question-text"><span class="question-number">3.</span> Dalam musik pengiring Tari Kejei, apakah fungsi dari "Redap"?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q3" value="a"> Gendang pengatur tempo</label>
+                        <label class="option-label"><input type="radio" name="q3" value="b"> Penanda irama pokok</label>
+                        <label class="option-label"><input type="radio" name="q3" value="c"> Membawakan alunan melodi</label>
+                        <label class="option-label"><input type="radio" name="q3" value="d"> Nyanyian berbalas pantun</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Redap adalah gendang pengatur tempo. (Gong = penanda irama pokok, Kulintang = melodi, Nyambei = nyanyian berbalas pantun).</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Redap adalah gendang pengatur tempo. (Gong = penanda irama pokok, Kulintang = melodi, Nyambei = nyanyian berbalas pantun).</div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-block" data-correct="b">
+                    <p class="question-text"><span class="question-number">4.</span> Gerak "mendayung" dalam Tari Kejei dimaknai sebagai...</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q4" value="a"> Penghormatan dan ucapan terima kasih</label>
+                        <label class="option-label"><input type="radio" name="q4" value="b"> Kepasrahan kepada Yang Maha Esa dan perpisahan</label>
+                        <label class="option-label"><input type="radio" name="q4" value="c"> Kegembiraan menyambut panen raya</label>
+                        <label class="option-label"><input type="radio" name="q4" value="d"> Perkenalan antara bujang dan gadis</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Gerak mendayung dimaknai sebagai kepasrahan kepada Yang Maha Esa dan perpisahan. (Gerak sembah = penghormatan dan terima kasih).</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Gerak mendayung dimaknai sebagai kepasrahan kepada Yang Maha Esa dan perpisahan. (Gerak sembah = penghormatan dan ucapan terima kasih).</div>
+                </div>
+
+                <!-- Question 5 (Refleksi Terbuka) -->
+                <div class="question-block" data-correct="refleksi">
+                    <p class="question-text"><span class="question-number">5.</span> <em>Refleksi:</em> Bagaimana cara menampilkan Tari Kejei di festival tanpa menghilangkan nilai sakralnya? Jelaskan dengan contoh nyata.</p>
+                    <div class="options">
+                        <label class="option-label" style="cursor: default; border: none; padding-left: 0;">
+                            <textarea id="refleksi-input" rows="4" style="width: 100%; background: var(--bg-dark); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--text-primary); padding: 1rem; border-radius: 4px; font-family: var(--font-body);" placeholder="Tuliskan pemikiran Anda di sini..."></textarea>
+                        </label>
+                    </div>
+                    <div class="feedback" data-feedback="correct" style="margin-top: 1rem;">💡 <strong>Poin Refleksi:</strong> Jawaban yang baik mencakup: <strong>izin pemangku adat</strong>, <strong>penjelasan makna kepada penonton</strong> (misalnya melalui narasi atau booklet), <strong>menjaga tata cara</strong> (tidak memodifikasi gerak sakral secara sembarangan), dan <strong>membedakan sajian pertunjukan dengan upacara</strong> (misalnya dengan tidak menyertakan ritual inti yang hanya boleh dilakukan dalam konteks sakral).</div>
+                </div>
+
+                <div class="quiz-actions">
+                    <button type="button" class="btn btn-primary" onclick="checkQuiz()">Periksa Jawaban</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Ulangi Uji</button>
+                </div>
+
+                <div class="score-display" id="score-display">
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Skor Uji Formatif Anda</p>
+                    <div class="score-number" id="score-number">0/4</div>
+                    <p id="score-message" style="margin-top: 1rem; color: var(--gold-light);"></p>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <span class="gold-text" style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1rem; display: block;">Tradisi Adat Rejang Lebong</span>
+            <p>&copy; 2026 Rachmadi Ma'ajid, S.Pd., Gr. IAIN Curup. Hak Cipta Dilindungi.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Dirancang dengan prinsip pelestarian budaya lokal.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR FORMATIVE QUIZ -->
+    <script>
+        function checkQuiz() {
+            const questions = document.querySelectorAll('.question-block[data-correct]');
+            let score = 0;
+            let totalScorable = 0;
+
+            questions.forEach(q => {
+                const correctAnswer = q.getAttribute('data-correct');
+                if (correctAnswer === 'refleksi') {
+                    const textarea = q.querySelector('textarea');
+                    if (textarea.value.trim().length > 10) {
+                        q.querySelector('.feedback[data-feedback="correct"]').classList.add('show');
+                    }
+                    return;
+                }
+
+                totalScorable++;
+                const selected = q.querySelector('input[type="radio"]:checked');
+                const feedbackCorrect = q.querySelector('.feedback[data-feedback="correct"]');
+                const feedbackIncorrect = q.querySelector('.feedback[data-feedback="incorrect"]');
+                const options = q.querySelectorAll('.option-label');
+
+                // Reset styles
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                feedbackCorrect.classList.remove('show');
+                feedbackIncorrect.classList.remove('show');
+
+                if (selected) {
+                    const selectedValue = selected.value;
+                    const parentLabel = selected.closest('.option-label');
+
+                    if (selectedValue === correctAnswer) {
+                        score++;
+                        parentLabel.classList.add('correct');
+                        feedbackCorrect.classList.add('show');
+                    } else {
+                        parentLabel.classList.add('incorrect');
+                        feedbackIncorrect.classList.add('show');
+                        const correctInput = q.querySelector(`input[value="${correctAnswer}"]`);
+                        if(correctInput) correctInput.closest('.option-label').classList.add('correct');
+                    }
+                } else {
+                    feedbackIncorrect.textContent = "⚠️ Anda belum memilih jawaban.";
+                    feedbackIncorrect.classList.add('show');
+                }
+            });
+
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreNumber = document.getElementById('score-number');
+            const scoreMessage = document.getElementById('score-message');
+            
+            scoreDisplay.classList.add('show');
+            scoreNumber.textContent = `${score}/${totalScorable}`;
+            
+            const percentage = (score / totalScorable) * 100;
+            if (percentage === 100) {
+                scoreMessage.textContent = "Sempurna! Pemahaman Anda tentang Tari Kejei Bab 5 sangat luar biasa.";
+            } else if (percentage >= 75) {
+                scoreMessage.textContent = "Bagus! Anda telah memahami sebagian besar materi inti.";
+            } else {
+                scoreMessage.textContent = "Terus belajar. Silakan baca kembali materi di atas dan coba lagi.";
+            }
+
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            const form = document.getElementById('formatif-quiz');
+            form.reset();
+            
+            document.querySelectorAll('.option-label').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.remove('show');
+            });
+            document.getElementById('score-display').classList.remove('show');
+            
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

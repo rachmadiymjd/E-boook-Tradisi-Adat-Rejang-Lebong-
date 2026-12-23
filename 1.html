@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Mengenal Rejang Lebong dan Suku Rejang</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           VARIABEL & RESET (Konsisten dengan index.html)
+           ========================================= */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa8c2c;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --success: #27ae60;
+            --error: #c0392b;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION
+           ========================================= */
+        header {
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .back-link:hover { gap: 0.8rem; color: var(--gold-light); }
+
+        /* =========================================
+           CONTENT STYLING
+           ========================================= */
+        .chapter-header {
+            padding: 4rem 0 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            margin-bottom: 3rem;
+        }
+        .chapter-number {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .chapter-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .chapter-intro {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .content-section { margin-bottom: 3.5rem; }
+        .content-section h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .content-section p { margin-bottom: 1.2rem; color: #d0d0d0; }
+        
+        .highlight-box {
+            background: var(--bg-card);
+            border-left: 3px solid var(--gold-primary);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .highlight-box h3 {
+            font-family: var(--font-heading);
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .petulai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .petulai-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            padding: 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .petulai-card:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .petulai-card h4 {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .petulai-card p { font-size: 0.9rem; color: var(--text-secondary); }
+
+        .vocab-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .vocab-item {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+        }
+        .vocab-item strong { color: var(--gold-primary); }
+
+        /* =========================================
+           FORMATIVE QUIZ STYLING
+           ========================================= */
+        .quiz-section {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            padding: 3rem;
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .quiz-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+        }
+        .quiz-header p { color: var(--text-secondary); }
+
+        .question-block {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .question-block:last-of-type { border-bottom: none; }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+        .question-number {
+            color: var(--gold-primary);
+            font-family: var(--font-heading);
+            margin-right: 0.5rem;
+        }
+
+        .options { display: flex; flex-direction: column; gap: 0.8rem; }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .option-label:hover { border-color: var(--gold-primary); background: var(--bg-card-hover); }
+        .option-label input { margin-right: 1rem; accent-color: var(--gold-primary); transform: scale(1.2); }
+        
+        .option-label.correct {
+            border-color: var(--success);
+            background: rgba(39, 174, 96, 0.1);
+        }
+        .option-label.incorrect {
+            border-color: var(--error);
+            background: rgba(192, 57, 43, 0.1);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            display: none;
+        }
+        .feedback.show { display: block; }
+        .feedback.correct { color: #2ecc71; border-left: 3px solid #2ecc71; background: rgba(46, 204, 113, 0.05); }
+        .feedback.incorrect { color: #e74c3c; border-left: 3px solid #e74c3c; background: rgba(231, 76, 60, 0.05); }
+
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: #000;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+        }
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); }
+
+        .score-display {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--bg-dark);
+            border-radius: 4px;
+            border: 1px solid var(--gold-primary);
+            display: none;
+        }
+        .score-display.show { display: block; animation: fadeIn 0.5s ease; }
+        .score-number { font-family: var(--font-heading); font-size: 3rem; color: var(--gold-primary); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #050505;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            margin-top: 4rem;
+        }
+        footer p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .chapter-title { font-size: 2rem; }
+            .quiz-section { padding: 1.5rem; }
+            .petulai-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+                <span style="color: var(--gold-primary); font-family: var(--font-heading); font-size: 1.1rem;">E-Book Adat Rejang</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        
+        <!-- Chapter Header -->
+        <div class="chapter-header">
+            <span class="chapter-number">Bab 1</span>
+            <h1 class="chapter-title gold-text">Mengenal Rejang Lebong dan Suku Rejang</h1>
+            <p class="chapter-intro">Menelusuri jejak sejarah, geografi, sistem kemasyarakatan, serta kekayaan bahasa dan aksara warisan leluhur Tanah Rejang.</p>
+        </div>
+
+        <!-- Section 1: Geografi -->
+        <section class="content-section">
+            <h2>Geografi dan Kondisi Sosial Masyarakat</h2>
+            <p>Kabupaten Rejang Lebong adalah salah satu kabupaten di Provinsi Bengkulu dengan Curup sebagai ibu kotanya. Wilayahnya berada di kawasan perbukitan Bukit Barisan yang sejuk dan subur, dengan luas wilayah sekitar <strong>1.550,26 km²</strong>.</p>
+            <p>Berdasarkan data kependudukan, wilayah ini terus mengalami pertumbuhan, dengan perkiraan jumlah penduduk mencapai hampir 300 ribu jiwa. Daerah dataran tingginya sangat mendukung sektor pertanian, seperti sayuran dan kopi. Masyarakatnya bersifat majemuk; suku Rejang hidup berdampingan secara harmonis dengan pendatang dari berbagai suku. Sebagian besar masyarakat Rejang beragama Islam, sehingga banyak praktik adat yang berjalan beriringan dan selaras dengan ajaran serta doa-doa dalam Islam.</p>
+        </section>
+
+        <!-- Section 2: Asal-usul -->
+        <section class="content-section">
+            <h2>Asal-usul dan Sejarah Suku Rejang</h2>
+            <p>Menurut tradisi lisan dan <em>tembo</em> (sejarah adat), orang Rejang berasal dari wilayah Lebong, yang dahulu dikenal dengan nama <strong>Renah Sekalawi</strong>. Pada masa awal, masyarakat dipimpin oleh para <em>Ajai</em>. Kisah turun-temurun kemudian menyebut kedatangan para <em>Biku</em> yang membawa penataan pemerintahan dan adat yang lebih terstruktur.</p>
+            <p>Catatan sejarah dari masa kolonial, termasuk karya William Marsden <em>The History of Sumatra</em> (1783), turut merekam kehidupan orang Rejang. Dari sumber-sumber tersebut, dikenal adanya <strong>Empat Petulai (Pat Petulai)</strong>, yakni kesatuan kekerabatan utama yang menjadi fondasi sosial orang Rejang:</p>
+            
+            <div class="petulai-grid">
+                <div class="petulai-card">
+                    <h4>Jurukalang</h4>
+                    <p>Salah satu dari empat petulai asal yang memiliki peran penting dalam struktur adat awal.</p>
+                </div>
+                <div class="petulai-card">
+                    <h4>Bermani</h4>
+                    <p>Kelompok kekerabatan yang berkembang luas, tidak hanya di Lebong tetapi juga di wilayah luar.</p>
+                </div>
+                <div class="petulai-card">
+                    <h4>Selupu</h4>
+                    <p>Banyak dikaitkan dengan wilayah Rejang, khususnya Curup dan daerah sekitarnya.</p>
+                </div>
+                <div class="petulai-card">
+                    <h4>Tubei</h4>
+                    <p>Dalam riwayat sejarah, pecahan dari petulai ini antara lain melahirkan kelompok Merigi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Sistem Kemasyarakatan -->
+        <section class="content-section">
+            <h2>Sistem Kemasyarakatan: Kutei, Marga, dan Tokoh Adat</h2>
+            <div class="highlight-box">
+                <h3>Struktur Sosial Tradisional</h3>
+                <p><strong>Kutei</strong> adalah masyarakat hukum adat asli orang Rejang, yaitu permukiman yang diikat oleh kekerabatan dan aturan bersama. Pemimpinnya disebut <strong>Tuwei Kutei</strong>.</p>
+                <p style="margin-top: 1rem;">Adapun <strong>Marga</strong> merupakan konsep yang datang kemudian, berasal dari pengaruh Kesultanan Palembang dan dipakai pada masa Belanda sebagai satuan wilayah pemerintahan. Struktur ini berjalan dari Empat Petulai (ikatan asal keturunan) → Kutei (masyarakat hukum adat) → Keluarga besar/inti sebagai pelaksana adat sehari-hari.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Bahasa & Aksara -->
+        <section class="content-section">
+            <h2>Bahasa dan Aksara Rejang (Ka-Ga-Nga)</h2>
+            <p>Bahasa Rejang termasuk dalam rumpun bahasa Austronesia dan memiliki beberapa dialek, antara lain dialek Lebong, Curup, Kepahiang, dan Utara. Beberapa contoh kosakata dasar yang masih relevan hingga kini:</p>
+            
+            <div class="vocab-list">
+                <span class="vocab-item"><strong>Bioa</strong> = Air</span>
+                <span class="vocab-item"><strong>Taneak</strong> = Tanah</span>
+                <span class="vocab-item"><strong>Angin</strong> = Angin</span>
+            </div>
+
+            <p style="margin-top: 1.5rem;">Aksara Rejang dikenal sebagai <strong>aksara Ka-Ga-Nga</strong> atau <strong>Surat Ulu</strong>. Setiap hurufnya mewakili satu suku kata. Urutan bunyinya dimulai dari: <em>ka, ga, nga, ta, da, na, pa, ba, ma, ca, ja, nya, sa, ra, la, ya, wa, ha, mba, ngga, nda, nja,</em> dan <em>a</em>. Aksara ini merupakan warisan intelektual yang sangat berharga dan perlu terus dilestarikan oleh generasi muda.</p>
+        </section>
+
+        <!-- FORMATIVE ASSESSMENT (UJI FORMATIF) -->
+        <section class="quiz-section" id="quiz-section">
+            <div class="quiz-header">
+                <h2>Uji Formatif Bab 1</h2>
+                <p>Uji pemahaman Anda tentang materi Geografi, Sejarah, Sistem Kemasyarakatan, dan Bahasa Rejang.</p>
+            </div>
+
+            <form id="formatif-quiz">
+                <!-- Question 1 -->
+                <div class="question-block" data-correct="b">
+                    <p class="question-text"><span class="question-number">1.</span> Apa nama lain yang dikenal untuk aksara tradisional suku Rejang?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q1" value="a"> Aksara Lontara</label>
+                        <label class="option-label"><input type="radio" name="q1" value="b"> Aksara Ka-Ga-Nga / Surat Ulu</label>
+                        <label class="option-label"><input type="radio" name="q1" value="c"> Aksara Hanacaraka</label>
+                        <label class="option-label"><input type="radio" name="q1" value="d"> Aksara Pallawa</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Aksara Rejang dikenal sebagai Ka-Ga-Nga atau Surat Ulu, di mana setiap huruf mewakili satu suku kata.</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Aksara tradisional Rejang dikenal dengan nama Ka-Ga-Nga atau Surat Ulu.</div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-block" data-correct="c">
+                    <p class="question-text"><span class="question-number">2.</span> Dalam sistem kemasyarakatan asli Rejang, siapa yang memimpin sebuah "Kutei" (masyarakat hukum adat)?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q2" value="a"> Piawang</label>
+                        <label class="option-label"><input type="radio" name="q2" value="b"> Jenang Kutei</label>
+                        <label class="option-label"><input type="radio" name="q2" value="c"> Tuwei Kutei</label>
+                        <label class="option-label"><input type="radio" name="q2" value="d"> Ajai</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Tuwei Kutei adalah tokoh yang dituakan dan memimpin masyarakat adat di tingkat Kutei.</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Pemimpin masyarakat hukum adat Kutei disebut Tuwei Kutei. (Jenang Kutei berperan sebagai penengah perkara, Piawang memahami doa ritual).</div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-block" data-correct="d">
+                    <p class="question-text"><span class="question-number">3.</span> Manakah di bawah ini yang merupakan bagian dari "Empat Petulai" (Pat Petulai) suku Rejang?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q3" value="a"> Serawai, Pasemah, Lembak, Rejang</label>
+                        <label class="option-label"><input type="radio" name="q3" value="b"> Jurukalang, Bermani, Selupu, Merigi</label>
+                        <label class="option-label"><input type="radio" name="q3" value="c"> Bermani, Selupu, Tubei, Lembak</label>
+                        <label class="option-label"><input type="radio" name="q3" value="d"> Jurukalang, Bermani, Selupu, Tubei</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> Empat Petulai utama adalah Jurukalang, Bermani, Selupu, dan Tubei.</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> Empat Petulai asli Rejang adalah Jurukalang, Bermani, Selupu, dan Tubei. (Merigi adalah pecahan dari Tubei).</div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-block" data-correct="a">
+                    <p class="question-text"><span class="question-number">4.</span> Dalam bahasa Rejang, apakah arti dari kata "Bioa"?</p>
+                    <div class="options">
+                        <label class="option-label"><input type="radio" name="q4" value="a"> Air</label>
+                        <label class="option-label"><input type="radio" name="q4" value="b"> Tanah</label>
+                        <label class="option-label"><input type="radio" name="q4" value="c"> Api</label>
+                        <label class="option-label"><input type="radio" name="q4" value="d"> Rumah</label>
+                    </div>
+                    <div class="feedback" data-feedback="correct">✅ <strong>Benar!</strong> "Bioa" berarti air atau sungai, yang memiliki makna penting dalam tradisi seperti Mbin Cupik Mai Bioa.</div>
+                    <div class="feedback" data-feedback="incorrect">❌ <strong>Kurang tepat.</strong> "Bioa" dalam bahasa Rejang berarti Air. (Tanah = Taneak).</div>
+                </div>
+
+                <!-- Question 5 (Refleksi Terbuka - Simulasi) -->
+                <div class="question-block" data-correct="refleksi">
+                    <p class="question-text"><span class="question-number">5.</span> <em>Refleksi:</em> Mengapa pelestarian aksara Ka-Ga-Nga penting bagi generasi muda Rejang di era modern?</p>
+                    <div class="options">
+                        <label class="option-label" style="cursor: default; border: none; padding-left: 0;">
+                            <textarea id="refleksi-input" rows="3" style="width: 100%; background: var(--bg-dark); border: 1px solid rgba(212, 175, 55, 0.3); color: var(--text-primary); padding: 1rem; border-radius: 4px; font-family: var(--font-body);" placeholder="Tuliskan pemikiran Anda di sini..."></textarea>
+                        </label>
+                    </div>
+                    <div class="feedback" data-feedback="correct" style="margin-top: 1rem;">💡 <strong>Poin Refleksi:</strong> Pelestarian aksara penting karena ia adalah identitas budaya, kunci untuk membaca warisan leluhur (tembo), dan bentuk nyata kebanggaan terhadap akar sejarah di tengah arus globalisasi.</div>
+                </div>
+
+                <div class="quiz-actions">
+                    <button type="button" class="btn btn-primary" onclick="checkQuiz()">Periksa Jawaban</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Ulangi Uji</button>
+                </div>
+
+                <div class="score-display" id="score-display">
+                    <p style="color: var(--text-secondary); margin-bottom: 0.5rem;">Skor Uji Formatif Anda</p>
+                    <div class="score-number" id="score-number">0/4</div>
+                    <p id="score-message" style="margin-top: 1rem; color: var(--gold-light);"></p>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <span class="gold-text" style="font-family: var(--font-heading); font-size: 1.2rem; margin-bottom: 1rem; display: block;">Tradisi Adat Rejang Lebong</span>
+            <p>&copy; 2026 Rachmadi Ma'ajid, S.Pd., Gr. IAIN Curup. Hak Cipta Dilindungi.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Dirancang dengan prinsip pelestarian budaya lokal.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR FORMATIVE QUIZ -->
+    <script>
+        function checkQuiz() {
+            const questions = document.querySelectorAll('.question-block[data-correct]');
+            let score = 0;
+            let totalScorable = 0;
+
+            questions.forEach(q => {
+                const correctAnswer = q.getAttribute('data-correct');
+                if (correctAnswer === 'refleksi') {
+                    // Handle refleksi khusus
+                    const textarea = q.querySelector('textarea');
+                    if (textarea.value.trim().length > 10) {
+                        q.querySelector('.feedback[data-feedback="correct"]').classList.add('show');
+                    }
+                    return; // Tidak dihitung dalam skor numerik otomatis
+                }
+
+                totalScorable++;
+                const selected = q.querySelector('input[type="radio"]:checked');
+                const feedbackCorrect = q.querySelector('.feedback[data-feedback="correct"]');
+                const feedbackIncorrect = q.querySelector('.feedback[data-feedback="incorrect"]');
+                const options = q.querySelectorAll('.option-label');
+
+                // Reset styles
+                options.forEach(opt => {
+                    opt.classList.remove('correct', 'incorrect');
+                });
+                feedbackCorrect.classList.remove('show');
+                feedbackIncorrect.classList.remove('show');
+
+                if (selected) {
+                    const selectedValue = selected.value;
+                    const parentLabel = selected.closest('.option-label');
+
+                    if (selectedValue === correctAnswer) {
+                        score++;
+                        parentLabel.classList.add('correct');
+                        feedbackCorrect.classList.add('show');
+                    } else {
+                        parentLabel.classList.add('incorrect');
+                        feedbackIncorrect.classList.add('show');
+                        // Highlight the correct one
+                        const correctInput = q.querySelector(`input[value="${correctAnswer}"]`);
+                        if(correctInput) correctInput.closest('.option-label').classList.add('correct');
+                    }
+                } else {
+                    feedbackIncorrect.textContent = "⚠️ Anda belum memilih jawaban.";
+                    feedbackIncorrect.classList.add('show');
+                }
+            });
+
+            // Display Score
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreNumber = document.getElementById('score-number');
+            const scoreMessage = document.getElementById('score-message');
+            
+            scoreDisplay.classList.add('show');
+            scoreNumber.textContent = `${score}/${totalScorable}`;
+            
+            const percentage = (score / totalScorable) * 100;
+            if (percentage === 100) {
+                scoreMessage.textContent = "Sempurna! Pemahaman Anda tentang Bab 1 sangat luar biasa.";
+            } else if (percentage >= 75) {
+                scoreMessage.textContent = "Bagus! Anda telah memahami sebagian besar materi inti.";
+            } else {
+                scoreMessage.textContent = "Terus belajar. Silakan baca kembali materi di atas dan coba lagi.";
+            }
+
+            // Scroll to score
+            scoreDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            const form = document.getElementById('formatif-quiz');
+            form.reset();
+            
+            document.querySelectorAll('.option-label').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.remove('show');
+            });
+            document.getElementById('score-display').classList.remove('show');
+            
+            // Scroll to top of quiz
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradisi Adat Rejang Lebong | Rachmadi Ma'ajid</title>
+    
+    <!-- Google Fonts untuk nuansa Luxury & Modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           VARIABEL & RESET (Gaya Modern Luxury)
+           ========================================= */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #141414;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa8c2c;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --accent-uts: #c0392b; /* Merah elegan untuk UTS */
+            --accent-uas: #27ae60; /* Hijau elegan untuk UAS */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* =========================================
+           UTILITIES & ANIMATIONS
+           ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .gold-text {
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           HEADER / NAVIGATION
+           ========================================= */
+        header {
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .book-showcase {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* PLACEHOLDER COVER BUKU */
+        .book-cover {
+            width: 320px;
+            height: 480px;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.8),
+                0 0 30px rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .book-cover:hover {
+            transform: translateY(-10px) rotateY(-5deg);
+            box-shadow: 
+                0 30px 60px rgba(0,0,0,0.9),
+                0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-cover-placeholder-text {
+            position: absolute;
+            color: var(--gold-primary);
+            font-family: var(--font-heading);
+            text-align: center;
+            padding: 2rem;
+            border: 1px dashed var(--gold-dark);
+        }
+
+        .hero-text h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .hero-text .author-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+
+        .author-badge img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            color: #000;
+            padding: 1rem 2.5rem;
+            border-radius: 2px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* =========================================
+           ABOUT AUTHOR SECTION
+           ========================================= */
+        .author-section {
+            padding: 6rem 0;
+            background: var(--bg-card);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .author-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .author-photo-wrapper {
+            position: relative;
+        }
+
+        .author-photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 4px;
+            filter: grayscale(20%);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .author-photo:hover {
+            filter: grayscale(0%);
+            border-color: var(--gold-primary);
+        }
+
+        .author-info h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .author-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        .author-info .contact-link {
+            color: var(--gold-primary);
+            border-bottom: 1px solid transparent;
+        }
+
+        .author-info .contact-link:hover {
+            border-bottom-color: var(--gold-primary);
+        }
+
+        /* =========================================
+           CHAPTERS SECTION
+           ========================================= */
+        .chapters-section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .chapter-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--gold-primary);
+            transform: scaleY(0);
+            transition: var(--transition);
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .chapter-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .chapter-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: rgba(212, 175, 55, 0.15);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-weight: 700;
+        }
+
+        .chapter-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .chapter-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .chapter-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chapter-link:hover {
+            gap: 1rem;
+        }
+
+        /* Badges for UTS & UAS */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 2px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge-uts {
+            background: rgba(192, 57, 43, 0.2);
+            color: #e74c3c;
+            border: 1px solid rgba(192, 57, 43, 0.4);
+        }
+
+        .badge-uas {
+            background: rgba(39, 174, 96, 0.2);
+            color: #2ecc71;
+            border: 1px solid rgba(39, 174, 96, 0.4);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background: #050505;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer .gold-text {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+           ========================================= */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .author-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .author-photo-wrapper {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none; /* Sederhana untuk mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo gold-text">REJANG LEBONG</div>
+                <div class="nav-links">
+                    <a href="#home">Beranda</a>
+                    <a href="#author">Penulis</a>
+                    <a href="#chapters">Daftar Bab</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="book-showcase fade-in">
+                    <div class="book-cover">
+                        <!-- ======================================================= -->
+                        <!-- GANTI GAMBAR DI SINI: Ganti src dengan "cover-buku.png" -->
+                        <!-- ======================================================= -->
+                        <img src="cover-buku.png" alt="Cover Buku Tradisi Adat Rejang Lebong" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="book-cover-placeholder-text" style="display:none;">
+                            [ Letakkan file<br><strong>cover-buku.png</strong><br>di folder yang sama ]
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-text fade-in">
+                    <div class="author-badge">
+                        <!-- ========================================================== -->
+                        <!-- GANTI GAMBAR DI SINI: Ganti src dengan "photo-penulis.jpg" -->
+                        <!-- ========================================================== -->
+                        <img src="photo-penulis.jpg" alt="Rachmadi Ma'ajid" onerror="this.src='https://via.placeholder.com/40/d4af37/000000?text=RM'">
+                        <span>Rachmadi Ma'ajid S.Pd., Gr</span>
+                    </div>
+                    <h1 class="gold-text">Tradisi Adat<br>Rejang Lebong</h1>
+                    <p class="subtitle">Warisan Budaya Tanah Rejang: Mengenal, Memahami, dan Melestarikan Adat Suku Rejang</p>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; max-width: 500px;">
+                        Sebuah e-book komprehensif yang mengupas sejarah, hukum adat, daur hidup, ritual syukur, seni pertunjukan, dan kearifan lokal masyarakat Rejang.
+                    </p>
+                    <a href="#chapters" class="btn-primary">Jelajahi Isi Buku</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT AUTHOR SECTION -->
+    <section id="author" class="author-section">
+        <div class="container">
+            <div class="author-grid fade-in">
+                <div class="author-photo-wrapper">
+                    <!-- ========================================================== -->
+                    <!-- GANTI GAMBAR DI SINI: Ganti src dengan "photo-penulis.jpg" -->
+                    <!-- ========================================================== -->
+                    <img src="photo-penulis.jpg" alt="Foto Penulis Rachmadi Ma'ajid" class="author-photo" onerror="this.src='https://via.placeholder.com/300x350/141414/d4af37?text=Photo+Penulis'">
+                </div>
+                <div class="author-info">
+                    <h2 class="gold-text">Tentang Penulis</h2>
+                    <p><strong>Rachmadi Ma'ajid, S.Pd., Gr</strong></p>
+                    <p>
+                        Homebase: <span style="color: var(--text-primary);">S2 Pendidikan Bahasa Arab, Program Pascasarjana IAIN Curup</span>
+                    </p>
+                    <p>
+                        Buku ini lahir dari keinginan mendalam untuk mengenalkan adat suku Rejang secara ringkas dan mudah dipahami, terutama kepada pelajar, mahasiswa, pendidik, dan generasi muda. Meliputi sejarah masyarakat, hukum adat, adat daur hidup, ritual syukur, Tari Kejei, serta kearifan lokal.
+                    </p>
+                    <p style="margin-top: 1.5rem;">
+                        📧 Hubungi: <a href="mailto:rachmadimaajid@gmail.com" class="contact-link">rachmadimaajid@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAPTERS SECTION -->
+    <section id="chapters" class="chapters-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="gold-text">Daftar Isi & Materi</h2>
+                <p>Klik pada setiap bab untuk membuka materi lengkap di jendela baru. Bab tertentu telah ditandai sebagai sesi evaluasi pembelajaran.</p>
+            </div>
+
+            <div class="chapters-grid">
+                <!-- BAB 1 -->
+                <a href="1.html" target="_blank" class="chapter-card fade-in">
+                    <span class="chapter-number">01</span>
+                    <div>
+                        <h3 class="chapter-title">Mengenal Rejang Lebong dan Suku Rejang</h3>
+                        <p class="chapter-desc">Geografi, kondisi sosial, asal-usul sejarah, sistem kemasyarakatan (Kutei, Marga), serta pengenalan Bahasa dan Aksara Rejang (Ka-Ga-Nga).</p>
+                    </div>
+                    <span class="chapter-link">Baca Bab 1 &rarr;</span>
+                </a>
+
+                <!-- BAB 2 -->
+                <a href="2.html" target="_blank" class="chapter-card fade-in">
+                    <span class="chapter-number">02</span>
+                    <div>
+                        <h3 class="chapter-title">Hukum dan Pedoman Adat</h3>
+                        <p class="chapter-desc">Pedoman Kelpeak Ukum Adat Ngen Ca’o Kutei Jang, peran lembaga pemangku adat, dan implementasi adat dalam kehidupan sehari-hari serta musyawarah.</p>
+                    </div>
+                    <span class="chapter-link">Baca Bab 2 &rarr;</span>
+                </a>
+
+                <!-- BAB 3 (UTS) -->
+                <a href="3.html" target="_blank" class="chapter-card fade-in" style="border-color: rgba(192, 57, 43, 0.3);">
+                    <span class="chapter-number">03</span>
+                    <div>
+                        <span class="badge badge-uts">Ujian Tengah Semester</span>
+                        <h3 class="chapter-title">Adat Daur Hidup</h3>
+                        <p class="chapter-desc">Prosesi kelahiran (Mbin Cupik Mai Bioa), adat pernikahan (Asen beleket & semendo), serta adat kematian dan penghormatan leluhur.</p>
+                    </div>
+                    <span class="chapter-link">Buka Materi & UTS &rarr;</span>
+                </a>
+
+                <!-- BAB 4 -->
+                <a href="4.html" target="_blank" class="chapter-card fade-in">
+                    <span class="chapter-number">04</span>
+                    <div>
+                        <h3 class="chapter-title">Upacara Adat dan Ritual Syukur</h3>
+                        <p class="chapter-desc">Kedurei Agung, Kedurei Sudut, Kedurei Apem (Muang Apem), dan Misai Niat, lengkap dengan perlengkapan, kostum, dan tahapan prosesi.</p>
+                    </div>
+                    <span class="chapter-link">Baca Bab 4 &rarr;</span>
+                </a>
+
+                <!-- BAB 5 -->
+                <a href="5.html" target="_blank" class="chapter-card fade-in">
+                    <span class="chapter-number">05</span>
+                    <div>
+                        <h3 class="chapter-title">Seni Pertunjukan: Tari Kejei</h3>
+                        <p class="chapter-desc">Sejarah, fungsi sakral, gerak, busana, alat musik pengiring (Gong, Kulintang, Redap), serta makna filosofis dan nilai mistik tari tradisional ini.</p>
+                    </div>
+                    <span class="chapter-link">Baca Bab 5 &rarr;</span>
+                </a>
+
+                <!-- BAB 6 (UAS) -->
+                <a href="6.html" target="_blank" class="chapter-card fade-in" style="border-color: rgba(39, 174, 96, 0.3);">
+                    <span class="chapter-number">06</span>
+                    <div>
+                        <span class="badge badge-uas">Ujian Akhir Semester</span>
+                        <h3 class="chapter-title">Kearifan Lokal dan Lingkungan</h3>
+                        <p class="chapter-desc">Pengelolaan mata air, hubungan manusia-alam-leluhur, gotong royong multikultural, serta status Warisan Budaya Takbenda (WBTb).</p>
+                    </div>
+                    <span class="chapter-link">Buka Materi & UAS &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <span class="gold-text">Tradisi Adat Rejang Lebong</span>
+            <p>&copy; 2026 Rachmadi Ma'ajid, S.Pd., Gr. IAIN Curup. Hak Cipta Dilindungi.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">Dirancang dengan prinsip pelestarian budaya lokal.</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPT FOR SCROLL ANIMATION -->
+    <script>
+        // Intersection Observer untuk animasi fade-in saat scroll
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Hanya animasi sekali
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
